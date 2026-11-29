@@ -17,6 +17,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.santosschein.app.MainActivity;
 import com.santosschein.app.R;
+import com.santosschein.app.core.session.SessionManager;
+import com.santosschein.app.domain.model.User;
 import com.santosschein.app.presentation.common.AppViewModelFactory;
 import com.santosschein.app.presentation.common.UiState;
 import com.santosschein.app.presentation.navigation.AppDestination;
@@ -60,8 +62,13 @@ public final class LoginFragment extends Fragment {
         loginButton.setOnClickListener(v -> submitLogin());
 
         // Parte 3: o token salvo foi recusado pelo servidor (sessao vencida ou encerrada).
-        if (activity.getAppContainer().getSessionManager().consumeSessionExpiredNotice()) {
+        SessionManager sessionManager = activity.getAppContainer().getSessionManager();
+        String notice = sessionManager.consumeNotice();
+        if (sessionManager.consumeSessionExpiredNotice()) {
             Snackbar.make(view, "Sessão expirada. Entre novamente.", Snackbar.LENGTH_LONG).show();
+        } else if (notice != null) {
+            // Por exemplo, "Você saiu da área administrativa."
+            Snackbar.make(view, notice, Snackbar.LENGTH_LONG).show();
         }
         view.findViewById(R.id.registerButton).setOnClickListener(v -> activity.navigateTo(AppDestination.REGISTER));
 
@@ -71,7 +78,9 @@ public final class LoginFragment extends Fragment {
             loginButton.setEnabled(!loading);
 
             if (state.isSuccess()) {
-                activity.navigateTo(AppDestination.HOME);
+                // RF12: contas com perfil ADMIN abrem a area administrativa do app.
+                User user = state.getData() != null ? state.getData().getUser() : null;
+                activity.navigateTo(user != null && user.isAdmin() ? AppDestination.ADMIN : AppDestination.HOME);
             } else if (state.isError()) {
                 Snackbar.make(view, state.getErrorMessage(), Snackbar.LENGTH_LONG).show();
             }

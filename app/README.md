@@ -6,8 +6,8 @@ Aplicativo Android em Java para agendamento de horarios em campos de futebol do 
 
 - Java 21
 - Gradle e Android Gradle Plugin
-- AndroidX, Fragment, RecyclerView, ViewModel e LiveData
-- Material Components
+- AndroidX, Fragment, RecyclerView, SwipeRefreshLayout, ViewModel e LiveData
+- Material Components (Material 3 na área do administrador)
 - Retrofit, OkHttp e Gson
 - Lombok
 - JUnit, Mockito e AndroidX Arch Core Testing
@@ -45,6 +45,7 @@ com.santosschein.app
 |   |-- repository
 |   `-- usecase
 `-- presentation
+    |-- admin        (AdminActivity: painel, acessos, usuarios e conta)
     |-- auth
     |-- home
     |-- navigation
@@ -69,11 +70,11 @@ Use o Build Variant `mockDebug`. Nesse modo, os repositorios usam dados em memor
 Credenciais mock:
 
 ```text
-E-mail: usuario@teste.com
-Senha: 123456
+Cliente:        usuario@teste.com / 123456
+Administrador:  admin@teste.com   / 123456
 ```
 
-Fluxos cobertos no mock: login, cadastro (a conta criada também consegue entrar), home, nova reserva, reservas futuras, reservas passadas, cancelamento, perfil e logout.
+Fluxos cobertos no mock: login, cadastro (a conta criada também consegue entrar), home, nova reserva, reservas futuras, reservas passadas, cancelamento, perfil, logout e a área do administrador. No mock, cada login e logout feito no app também entra no histórico de acessos, junto com um histórico de exemplo (a mesma conta em dois aparelhos, sessões expiradas e saídas confirmadas).
 
 ## Modo remoto/prod
 
@@ -111,6 +112,32 @@ Os builds de **debug** aceitam HTTP sem TLS em qualquer endereco, por causa de `
 - **Sessao recusada:** se o servidor recusar o token (sessao vencida ou encerrada), o app apaga o token, volta ao login e mostra "Sessão expirada. Entre novamente.". Credenciais erradas continuam mostrando "E-mail ou senha invalidos.".
 - **Log HTTP em debug:** registra so os cabecalhos, com o `Authorization` oculto; a senha do login nao aparece no log.
 
+## Área do administrador (Parte 3, RF12)
+
+A consulta administrativa fica no próprio aplicativo, separada das telas do cliente:
+
+- **Entrada:** o administrador entra pela mesma tela de login. Depois do login, o app consulta `GET /api/v1/users/me` e, com o perfil `ADMIN`, abre a `AdminActivity`. Ao reabrir o app, o perfil salvo leva direto para essa área.
+- **Permissão:** é sempre verificada no servidor.
+  - **401** (sessão vencida ou encerrada): volta ao login com "Sessão expirada. Entre novamente.".
+  - **403** (conta sem perfil ADMIN): volta à área do cliente com "Acesso restrito ao administrador.".
+- **Visual:** tema Material 3 próprio (`Theme.ComplexoSantosESchein.Admin`), com as cores da marca, tema claro e escuro e navegação inferior.
+- **Painel:** acessos de hoje, dos últimos 7 ou dos últimos 30 dias, com:
+  - a distribuição por situação (em aberto, saída confirmada e expirada);
+  - o total de usuários diferentes;
+  - as contas cadastradas e os 5 acessos mais recentes.
+  Tocar em uma situação abre o histórico já filtrado.
+- **Acessos:** o histórico do RF12, do mais recente para o mais antigo.
+  - **Filtros:** período (calendário), usuário (busca por nome ou e-mail) e situação.
+  - **Lista:** carrega mais páginas ao rolar e atualiza ao puxar a tela para baixo.
+  - **Cada acesso mostra:** nome, aparelho, data e hora do login e do logout ("—" quando não há logout) e a situação.
+  - **Detalhes:** tocar no acesso mostra a validade e o encerramento da sessão.
+  - **Sem resultados:** "Nenhum acesso encontrado para os filtros informados".
+- **Usuários:** contas cadastradas com busca e filtro por perfil. Tocar numa conta abre o histórico dela.
+- **Conta:** dados do administrador, fuso dos horários e servidor. "Sair da conta" encerra a sessão no servidor pelo mesmo fluxo de log dos clientes.
+- **Somente leitura:** o app não altera nem apaga o histórico.
+
+No modo mock, entre com `admin@teste.com` / `123456`. No modo remoto, promova uma conta para `ADMIN` como descrito no README da raiz.
+
 ## Testes
 
 Rodar testes unitarios:
@@ -143,7 +170,10 @@ Gerar APK de desenvolvimento:
 - `GET /api/v1/users/me/reservations?status=upcoming`
 - `GET /api/v1/users/me/reservations?status=past`
 - `DELETE /api/v1/users/me/reservations/{reservationId}`
-- `GET /api/v1/users/me`
+- `GET /api/v1/users/me` (inclui `role`: `CLIENTE` ou `ADMIN`)
+- `GET /api/v1/admin/access-logs?from=&to=&userId=&status=&order=desc&page=&size=` (somente ADMIN)
+- `GET /api/v1/admin/access-logs/summary?from=&to=` (somente ADMIN)
+- `GET /api/v1/admin/users` (somente ADMIN)
 
 ## Observacoes importantes
 

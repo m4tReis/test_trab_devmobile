@@ -120,6 +120,16 @@ Para o emulador Android, use:
 http://10.0.2.2:8080/
 ```
 
+### Sem JDK 21 instalado
+
+Dá para rodar a API num contêiner, na mesma rede do Oracle do Compose (`back_default`). Dentro de `back/`, no PowerShell:
+
+```powershell
+docker run --rm -it --name santosschein-api --network back_default -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:oracle:thin:@//oracle:1521/FREEPDB1 -v "${PWD}:/work/back" -v santosschein-gradle:/root/.gradle -w /work/back eclipse-temurin:21-jdk ./gradlew bootRun --no-daemon
+```
+
+O mesmo vale para os testes: troque `./gradlew bootRun` por `./gradlew test`.
+
 ## Rodar os testes
 
 ```powershell
@@ -150,10 +160,22 @@ GET    /api/v1/users/me/reservations/next
 GET    /api/v1/users/me/reservations?status=upcoming
 GET    /api/v1/users/me/reservations?status=past
 DELETE /api/v1/users/me/reservations/{reservationId}
-GET    /api/v1/admin/access-logs?from=2026-10-23&to=2026-10-24&userId=7&page=0&size=20   (somente ADMIN)
+GET    /api/v1/admin/access-logs?from=2026-10-23&to=2026-10-24&userId=7&status=EM_ABERTO&order=desc&page=0&size=20   (somente ADMIN)
+GET    /api/v1/admin/access-logs/summary?from=2026-10-17&to=2026-10-23   (somente ADMIN)
 GET    /api/v1/admin/users                (somente ADMIN)
 GET    /api/v1/health
 ```
+
+Detalhes das rotas usadas pela área do administrador no app:
+
+- **`GET /api/v1/users/me`** devolve também `role` (`CLIENTE` ou `ADMIN`). O app usa esse campo só para escolher a área que abre; a permissão continua sendo verificada em cada rota `/admin`.
+- **`GET /api/v1/admin/access-logs`**: todos os filtros são opcionais.
+  - `from` e `to`: datas no fuso `America/Sao_Paulo`; `to` é inclusivo.
+  - `userId`: id da conta.
+  - `status`: `EM_ABERTO`, `LOGOUT` ou `EXPIRADA`. Valor desconhecido responde 400.
+  - `order`: `asc` (padrão, ordem cronológica) ou `desc` (mais recentes primeiro, usado pelo app).
+  - `page` e `size`: paginação; `size` vai até 100.
+- **`GET /api/v1/admin/access-logs/summary`**: totais do período para o painel do app, no formato `{"total": 12, "open": 9, "loggedOut": 3, "expired": 0, "activeUsers": 3}`. Aceita `from`, `to` e `userId`.
 
 Login, cadastro, logout e health são públicos. Os demais endpoints exigem o JWT no cabeçalho:
 
@@ -168,5 +190,6 @@ Authorization: Bearer <token>
 - **Expiração:** sessões vencidas são encerradas a cada minuto com motivo `EXPIRACAO`, e `logout_at` fica nulo (`app.session.cleanup-interval-ms`).
 - **Fuso dos horários:** os instantes ficam em UTC no banco. A API do administrador também devolve data e hora no fuso `America/Sao_Paulo`.
 - **Rotas `/api/v1/admin/**`:** sem login respondem 401; um cliente recebe 403 com "Acesso restrito ao administrador.".
-- **Página do administrador:** é estática e fica em `src/main/resources/static/admin/index.html`, aberta por `http://localhost:8080/admin`.
+- **Área do administrador:** fica no aplicativo Android (abas Painel, Acessos, Usuários e Conta) e consome as rotas acima. O back não serve mais páginas web: a antiga `/admin` foi removida em 29/11/2026. Hoje essa rota responde 401 sem login e 404 com login.
+- **Rotas inexistentes e métodos errados:** com login, uma rota que não existe responde 404 ("Recurso nao encontrado.") e um método não aceito responde 405 com o cabeçalho `Allow`. Antes, os dois casos caíam em 500.
 - **Criar um administrador:** está no README da raiz do repositório.

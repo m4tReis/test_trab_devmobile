@@ -19,4 +19,8 @@ public final class ApiServiceFactory {
     public UserApi createUserApi() {
         return retrofit.create(UserApi.class);
     }
+
+    public AdminApi createAdminApi() {
+        return retrofit.create(AdminApi.class);
+    }
 }

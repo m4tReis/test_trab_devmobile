@@ -8,5 +8,7 @@ public enum AppDestination {
     RESERVATIONS,
     RESERVATION_UPCOMING,
     RESERVATION_PAST,
-    PROFILE
+    PROFILE,
+    /** Area do administrador (AdminActivity), separada das telas do cliente. */
+    ADMIN
 }

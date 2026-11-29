@@ -61,8 +61,7 @@ public class SecurityConfig {
                         ).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                         .requestMatchers("/error").permitAll()
-                        // Pagina estatica do administrador; os dados vem da API protegida abaixo.
-                        .requestMatchers(HttpMethod.GET, "/admin", "/admin/", "/admin/**").permitAll()
+                        // Area do administrador: fica no app Android e consome somente estas rotas.
                         .requestMatchers(ADMIN_API + "/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )

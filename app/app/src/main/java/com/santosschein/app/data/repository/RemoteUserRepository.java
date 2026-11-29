@@ -32,7 +32,10 @@ public final class RemoteUserRepository implements UserRepository {
                 }
                 return Result.failure(errorMapper.fromHttpCode(response.code()));
             }
-            return Result.success(userMapper.toDomain(response.body()));
+            User user = userMapper.toDomain(response.body());
+            // O perfil informado pelo servidor decide a area aberta na proxima vez que o app iniciar.
+            sessionManager.saveUserRole(user.getRole().name());
+            return Result.success(user);
         } catch (IOException exception) {
             return Result.failure(errorMapper.fromNetworkError(exception));
         } catch (RuntimeException exception) {

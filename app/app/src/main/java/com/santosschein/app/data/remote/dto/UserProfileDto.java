@@ -13,4 +13,6 @@ public final class UserProfileDto {
     private String birthDate;
     private String document;
     private String email;
+    /** CLIENTE ou ADMIN. Ausente em versoes antigas da API: tratado como CLIENTE. */
+    private String role;
 }

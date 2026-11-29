@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da area administrativa (Parte 3, RF12). -->
+<resources>
+    <string name="admin_tab_dashboard">Painel</string>
+    <string name="admin_tab_access_logs">Acessos</string>
+    <string name="admin_tab_users">Usuários</string>
+    <string name="admin_tab_account">Conta</string>
+
+    <!-- Painel -->
+    <string name="admin_greeting">Olá, %1$s</string>
+    <string name="admin_greeting_default">Olá</string>
+    <string name="admin_period_today">Hoje</string>
+    <string name="admin_period_7_days">7 dias</string>
+    <string name="admin_period_30_days">30 dias</string>
+    <string name="admin_hero_label_today">Acessos de hoje</string>
+    <string name="admin_hero_label_7_days">Acessos nos últimos 7 dias</string>
+    <string name="admin_hero_label_30_days">Acessos nos últimos 30 dias</string>
+    <string name="admin_hero_total_suffix_one">acesso</string>
+    <string name="admin_hero_total_suffix_other">acessos</string>
+    <string name="admin_hero_users_none">Nenhum usuário entrou no período</string>
+    <string name="admin_hero_users_one">de 1 usuário</string>
+    <string name="admin_hero_users_other">de %1$d usuários diferentes</string>
+    <string name="admin_status_card_open">Em aberto</string>
+    <string name="admin_status_card_logout">Saídas confirmadas</string>
+    <string name="admin_status_card_expired">Expiradas</string>
+    <string name="admin_users_card_title">Usuários cadastrados</string>
+    <string name="admin_users_card_summary">%1$s · %2$s</string>
+    <string name="admin_recent_title">Acessos recentes</string>
+    <string name="admin_see_all">Ver todos</string>
+    <string name="admin_recent_empty">Nenhum acesso no período.</string>
+    <string name="admin_footer_note">Horários no fuso America/Sao_Paulo · consulta somente leitura</string>
+    <string name="admin_status_bar_description">Distribuição das sessões: %1$d em aberto, %2$d com saída confirmada e %3$d expiradas</string>
+
+    <!-- Historico de acessos -->
+    <string name="admin_access_logs_title">Histórico de acessos</string>
+    <string name="admin_access_logs_subtitle">Entradas e saídas de todas as contas</string>
+    <string name="admin_filter_all_users">Todos os usuários</string>
+    <string name="admin_filter_status_all">Todas</string>
+    <string name="admin_filter_status_open">Em aberto</string>
+    <string name="admin_filter_status_logout">Saída confirmada</string>
+    <string name="admin_filter_status_expired">Expirada</string>
+    <string name="admin_clear_filters">Limpar filtros</string>
+    <string name="admin_period_picker_title">Período dos acessos</string>
+    <string name="admin_access_logs_empty_title">Nenhum acesso encontrado para os filtros informados</string>
+    <string name="admin_access_logs_empty_subtitle">Tente outro período, usuário ou situação.</string>
+    <string name="admin_retry">Tentar novamente</string>
+    <string name="admin_login_label">Entrada</string>
+    <string name="admin_logout_label">Saída</string>
+    <string name="admin_no_device">Aparelho não informado</string>
+    <string name="admin_list_end">Fim do histórico</string>
+    <string name="admin_load_more_error">Não foi possível carregar mais acessos.</string>
+
+    <!-- Detalhes do acesso -->
+    <string name="admin_details_device">Aparelho</string>
+    <string name="admin_details_login">Entrada (login)</string>
+    <string name="admin_details_logout">Saída (logout)</string>
+    <string name="admin_details_logout_missing">Não registrada</string>
+    <string name="admin_details_expires">Validade da sessão</string>
+    <string name="admin_details_closed">Encerramento</string>
+    <string name="admin_details_closed_open">Sessão em aberto</string>
+    <string name="admin_details_closed_logout">%1$s · logout</string>
+    <string name="admin_details_closed_expired">%1$s · expiração</string>
+    <string name="admin_details_note">Horários no fuso America/Sao_Paulo. Sem logout confirmado, a saída fica sem horário e a sessão termina pela validade.</string>
+
+    <!-- Usuarios -->
+    <string name="admin_users_title">Usuários</string>
+    <string name="admin_users_search_hint">Buscar por nome ou e-mail</string>
+    <string name="admin_users_filter_all">Todos</string>
+    <string name="admin_users_filter_clients">Clientes</string>
+    <string name="admin_users_filter_admins">Administradores</string>
+    <string name="admin_users_empty">Nenhum usuário encontrado.</string>
+    <string name="admin_users_hint">Toque em uma conta para ver os acessos dela.</string>
+    <string name="admin_role_admin">Admin</string>
+    <string name="admin_role_client">Cliente</string>
+    <string name="admin_user_picker_title">Filtrar por usuário</string>
+
+    <!-- Conta -->
+    <string name="admin_account_title">Conta</string>
+    <string name="admin_account_role_badge">Administrador</string>
+    <string name="admin_account_role_label">Perfil</string>
+    <string name="admin_account_role_value">Administrador (ADMIN)</string>
+    <string name="admin_account_timezone_label">Fuso dos horários</string>
+    <string name="admin_account_timezone_value">America/Sao_Paulo</string>
+    <string name="admin_account_server_label">Servidor</string>
+    <string name="admin_account_server_mock">Modo demonstração (sem servidor)</string>
+    <string name="admin_account_readonly_title">Consulta somente leitura</string>
+    <string name="admin_account_readonly_text">O aplicativo não altera nem apaga o histórico. Ao sair, esta sessão é encerrada no servidor e o logout fica registrado.</string>
+    <string name="admin_account_logout">Sair da conta</string>
+    <string name="admin_account_footer">Complexo Esportivo Santos e Schein · Área administrativa</string>
+    <string name="admin_logout_done">Você saiu da área administrativa.</string>
+    <string name="admin_logout_confirm_title">Sair da área administrativa?</string>
+    <string name="admin_logout_confirm_message">A sessão deste aparelho será encerrada no servidor e o logout ficará registrado no histórico.</string>
+    <string name="admin_cancel">Cancelar</string>
+    <string name="admin_open_account">Abrir conta</string>
+    <string name="admin_loading_users">Carregando contas…</string>
+</resources>

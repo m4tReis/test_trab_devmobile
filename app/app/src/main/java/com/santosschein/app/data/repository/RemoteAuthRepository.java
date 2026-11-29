@@ -50,6 +50,8 @@ public final class RemoteAuthRepository implements AuthRepository {
             }
 
             sessionManager.saveAuthorizationHeader(authorizationHeader);
+            // Perfil ainda desconhecido: o login devolve so o token; GET /users/me informa CLIENTE ou ADMIN.
+            sessionManager.saveUserRole(null);
             return Result.success(new AuthSession(sessionManager.getJwtToken(), null));
         } catch (IOException exception) {
             return Result.failure(errorMapper.fromNetworkError(exception));

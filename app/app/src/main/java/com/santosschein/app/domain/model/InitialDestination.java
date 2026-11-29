@@ -2,5 +2,7 @@ package com.santosschein.app.domain.model;
 
 public enum InitialDestination {
     LOGIN,
-    HOME
+    HOME,
+    /** Area do administrador (Parte 3, RF12), aberta para contas com perfil ADMIN. */
+    ADMIN
 }

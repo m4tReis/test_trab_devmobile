@@ -1,6 +1,7 @@
 package br.com.santosschein.complexo.application.usecase;
 
 import br.com.santosschein.complexo.domain.model.User;
+import br.com.santosschein.complexo.domain.model.UserRole;
 import br.com.santosschein.complexo.domain.repository.UserRepository;
 import br.com.santosschein.complexo.interfaces.dto.response.UserProfileResponse;
 import br.com.santosschein.complexo.shared.exception.InvalidCredentialsException;
@@ -41,6 +42,21 @@ class GetAuthenticatedUserProfileUseCaseTest {
         assertThat(response.birthDate()).isEqualTo(LocalDate.of(1995, 4, 20));
         assertThat(response.document()).isEqualTo("12345678900");
         assertThat(response.email()).isEqualTo("joao@email.com");
+        assertThat(response.role()).isEqualTo("CLIENTE");
+    }
+
+    @Test
+    void returnsAdminRoleSoTheAppCanOpenTheAdminArea() {
+        User client = TestDataFactory.user(1L);
+        User admin = new User(
+                client.id(), "Admin", "Complexo", client.birthDate(), client.document(), "admin@email.com",
+                client.passwordHash(), client.createdAt(), client.updatedAt(), UserRole.ADMIN
+        );
+        when(userRepository.findById(1L)).thenReturn(Optional.of(admin));
+
+        UserProfileResponse response = useCase.execute(1L);
+
+        assertThat(response.role()).isEqualTo("ADMIN");
     }
 
     @Test

@@ -2,8 +2,6 @@ package br.com.santosschein.complexo.infrastructure.persistence.repository;
 
 import br.com.santosschein.complexo.domain.model.SessionCloseReason;
 import br.com.santosschein.complexo.infrastructure.persistence.entity.UserSessionEntity;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -11,6 +9,10 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 
+/**
+ * Atualizacoes atomicas das sessoes. A consulta do historico (filtros opcionais) fica no
+ * {@link UserSessionRepositoryAdapter}, com Criteria API.
+ */
 public interface JpaUserSessionRepository extends JpaRepository<UserSessionEntity, String> {
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
@@ -38,17 +40,4 @@ public interface JpaUserSessionRepository extends JpaRepository<UserSessionEntit
                and s.expiresAt <= :now
             """)
     int closeExpired(@Param("now") LocalDateTime now, @Param("reason") SessionCloseReason reason);
-
-    Page<UserSessionEntity> findByLoginAtGreaterThanEqualAndLoginAtLessThanOrderByLoginAtAscIdAsc(
-            LocalDateTime from,
-            LocalDateTime to,
-            Pageable pageable
-    );
-
-    Page<UserSessionEntity> findByUserIdAndLoginAtGreaterThanEqualAndLoginAtLessThanOrderByLoginAtAscIdAsc(
-            Long userId,
-            LocalDateTime from,
-            LocalDateTime to,
-            Pageable pageable
-    );
 }

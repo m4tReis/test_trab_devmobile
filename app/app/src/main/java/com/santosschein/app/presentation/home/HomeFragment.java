@@ -31,6 +31,7 @@ public final class HomeFragment extends Fragment {
     private TextView nextReservationDetailsTextView;
     private TextView emptyNextReservationTextView;
     private CircularProgressIndicator progressIndicator;
+    private MaterialCardView adminAreaCard;
 
     @Nullable
     @Override
@@ -58,8 +59,18 @@ public final class HomeFragment extends Fragment {
         emptyNextReservationTextView = view.findViewById(R.id.emptyNextReservationTextView);
         progressIndicator = view.findViewById(R.id.progressIndicator);
 
+        adminAreaCard = view.findViewById(R.id.adminAreaCard);
+
         view.findViewById(R.id.createReservationButton)
                 .setOnClickListener(v -> activity.navigateTo(AppDestination.RESERVATION_CREATE));
+        view.findViewById(R.id.openAdminAreaButton)
+                .setOnClickListener(v -> activity.navigateTo(AppDestination.ADMIN));
+
+        // Aviso deixado por outra tela (por exemplo, "Acesso restrito ao administrador.").
+        String notice = activity.getAppContainer().getSessionManager().consumeNotice();
+        if (notice != null) {
+            Snackbar.make(view, notice, Snackbar.LENGTH_LONG).show();
+        }
 
         viewModel.getHomeState().observe(getViewLifecycleOwner(), state -> {
             progressIndicator.setVisibility(state.isLoading() ? View.VISIBLE : View.GONE);
@@ -84,6 +95,7 @@ public final class HomeFragment extends Fragment {
     private void renderHome(HomeUiModel home) {
         String firstName = home.getUser() != null ? home.getUser().getFirstName() : "";
         greetingTextView.setText(firstName.trim().isEmpty() ? "Olá" : "Olá, " + firstName);
+        adminAreaCard.setVisibility(home.getUser() != null && home.getUser().isAdmin() ? View.VISIBLE : View.GONE);
 
         Reservation nextReservation = home.getNextReservation();
         if (nextReservation == null) {

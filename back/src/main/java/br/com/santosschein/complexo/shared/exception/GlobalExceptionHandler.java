@@ -2,18 +2,23 @@ package br.com.santosschein.complexo.shared.exception;
 
 import br.com.santosschein.complexo.interfaces.dto.response.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
+import java.util.Set;
 
 @RestControllerAdvice
 @Slf4j
@@ -112,6 +117,36 @@ public class GlobalExceptionHandler {
     })
     public ResponseEntity<ErrorResponse> handleInvalidRequestParameter(Exception exception, HttpServletRequest request) {
         return buildResponse(HttpStatus.BAD_REQUEST, "Parametro de requisicao invalido.", request.getRequestURI());
+    }
+
+    /**
+     * Rota inexistente (por exemplo, a antiga pagina /admin): 404, e nao "erro interno".
+     */
+    @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})
+    public ResponseEntity<ErrorResponse> handleRouteNotFound(Exception exception, HttpServletRequest request) {
+        return buildResponse(HttpStatus.NOT_FOUND, "Recurso nao encontrado.", request.getRequestURI());
+    }
+
+    /**
+     * Metodo HTTP nao aceito pela rota (por exemplo, GET em uma rota de POST): 405 com o cabecalho Allow.
+     */
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleMethodNotSupported(
+            HttpRequestMethodNotSupportedException exception,
+            HttpServletRequest request
+    ) {
+        ResponseEntity<ErrorResponse> response = buildResponse(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                "Metodo nao suportado para esta rota.",
+                request.getRequestURI()
+        );
+        Set<HttpMethod> supported = exception.getSupportedHttpMethods();
+        if (supported == null || supported.isEmpty()) {
+            return response;
+        }
+        return ResponseEntity.status(response.getStatusCode())
+                .allow(supported.toArray(HttpMethod[]::new))
+                .body(response.getBody());
     }
 
     @ExceptionHandler(Exception.class)

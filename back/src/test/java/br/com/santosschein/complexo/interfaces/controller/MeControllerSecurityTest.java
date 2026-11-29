@@ -67,12 +67,13 @@ class MeControllerSecurityTest {
         when(userDetailsService.loadUserByUsername("ana@email.com"))
                 .thenReturn(new AuthenticatedUser(7L, "ana@email.com", "$2a$hash"));
         when(getAuthenticatedUserProfileUseCase.execute(7L)).thenReturn(new UserProfileResponse(
-                "7", "Ana", "Silva", LocalDate.of(1995, 4, 20), "12345678900", "ana@email.com"));
+                "7", "Ana", "Silva", LocalDate.of(1995, 4, 20), "12345678900", "ana@email.com", "CLIENTE"));
 
         mockMvc.perform(get("/api/v1/users/me")
                         .header("Authorization", "Bearer token-a2"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value("ana@email.com"));
+                .andExpect(jsonPath("$.email").value("ana@email.com"))
+                .andExpect(jsonPath("$.role").value("CLIENTE"));
     }
 
     @Test

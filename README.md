@@ -65,7 +65,21 @@ O endereço `10.0.2.2` só funciona no emulador. Para celulares na mesma rede Wi
 
 ## Área do administrador (Parte 3)
 
-A página web do administrador é servida pelo próprio back: **http://localhost:8080/admin**. Ela mostra o histórico de acessos (login, logout e situação de cada sessão), com filtro por período e por usuário.
+A área do administrador fica **no aplicativo Android**, separada das telas do cliente. Basta entrar no app com uma conta de perfil `ADMIN` e ele abre o painel administrativo, com quatro abas:
+
+| Aba | O que mostra |
+|---|---|
+| **Painel** | Acessos de hoje, dos últimos 7 ou dos últimos 30 dias, com sessões em aberto, saídas confirmadas e expiradas, usuários diferentes, contas cadastradas e os acessos mais recentes |
+| **Acessos** | Histórico de acessos (login, logout e situação de cada sessão), com filtro por período, usuário e situação, mais recentes primeiro |
+| **Usuários** | Contas cadastradas, com busca e filtro por perfil; tocar numa conta abre o histórico dela |
+| **Conta** | Dados do administrador e "Sair da conta", que encerra a sessão no servidor e registra o logout |
+
+A tela usa Material 3 com as cores da marca e funciona nos temas claro e escuro. A permissão é verificada pela API em cada consulta: sem sessão válida volta ao login (401) e uma conta sem perfil ADMIN recebe "Acesso restrito ao administrador." (403).
+
+- **Modo mock** (`mockDebug`): entre com `admin@teste.com` / `123456`.
+- **Modo remoto** (`prodDebug`): use uma conta promovida a administrador, como explicado abaixo.
+
+A página web que existia em `http://localhost:8080/admin` foi removida em 29/11/2026: a área do administrador agora existe só no app.
 
 O cadastro público sempre cria clientes. Para criar um administrador:
 
@@ -84,7 +98,7 @@ O cadastro público sempre cria clientes. Para criar um administrador:
    EXIT
    ```
 
-3. Entre na página `/admin` com esse e-mail e senha. Uma conta sem perfil ADMIN recebe "Acesso restrito ao administrador".
+3. Entre no app com esse e-mail e senha: a área do administrador abre automaticamente. Se a conta já estava aberta no app, a tela inicial passa a mostrar o atalho **Área administrativa**.
 
 ## Testes
 

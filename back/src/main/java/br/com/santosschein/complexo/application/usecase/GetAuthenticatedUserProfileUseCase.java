@@ -23,7 +23,8 @@ public class GetAuthenticatedUserProfileUseCase {
                 user.lastName(),
                 user.birthDate(),
                 user.document(),
-                user.email()
+                user.email(),
+                user.role().name()
         );
     }
 }

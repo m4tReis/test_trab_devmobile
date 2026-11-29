@@ -2,6 +2,12 @@ package br.com.santosschein.complexo.shared.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -70,6 +76,32 @@ class GlobalExceptionHandlerTest {
         assertThat(response.getStatusCode().value()).isEqualTo(400);
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().message()).isEqualTo("Parametro de requisicao invalido.");
+    }
+
+    @Test
+    void mapsUnknownRouteToNotFoundInsteadOfInternalError() {
+        var response = handler.handleRouteNotFound(
+                new NoHandlerFoundException("GET", "/admin", new HttpHeaders()),
+                request("/admin")
+        );
+
+        assertThat(response.getStatusCode().value()).isEqualTo(404);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().message()).isEqualTo("Recurso nao encontrado.");
+        assertThat(response.getBody().path()).isEqualTo("/admin");
+    }
+
+    @Test
+    void mapsUnsupportedMethodToMethodNotAllowedWithAllowHeader() {
+        var response = handler.handleMethodNotSupported(
+                new HttpRequestMethodNotSupportedException("GET", List.of("POST")),
+                request("/api/v1/auth/logout")
+        );
+
+        assertThat(response.getStatusCode().value()).isEqualTo(405);
+        assertThat(response.getHeaders().getAllow()).containsExactly(HttpMethod.POST);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().message()).isEqualTo("Metodo nao suportado para esta rota.");
     }
 
     @Test

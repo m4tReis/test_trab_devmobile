@@ -24,6 +24,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Area do administrador (Parte 3, RF12): telas proprias com tema Material 3. -->
+        <activity
+            android:name=".presentation.admin.AdminActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ComplexoSantosESchein.Admin" />
     </application>
 
 </manifest>

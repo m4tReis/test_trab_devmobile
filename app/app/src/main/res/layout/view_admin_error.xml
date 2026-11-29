@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estado de erro das telas administrativas (sem conexao, servidor fora do ar...). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <ImageView
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_admin_avatar"
+        android:backgroundTint="@color/admin_error_container"
+        android:importantForAccessibility="no"
+        android:padding="18dp"
+        android:src="@drawable/ic_admin_cloud_off"
+        app:tint="@color/admin_on_error_container" />
+
+    <TextView
+        android:id="@+id/errorMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="Não foi possível conectar ao servidor. Tente novamente." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/errorRetryButton"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/admin_retry"
+        app:icon="@drawable/ic_admin_history" />
+</LinearLayout>

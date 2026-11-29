@@ -7,14 +7,17 @@ import com.santosschein.app.core.network.RetrofitClientFactory;
 import com.santosschein.app.core.session.SessionManager;
 import com.santosschein.app.core.session.SessionStorage;
 import com.santosschein.app.core.session.SharedPreferencesSessionStorage;
+import com.santosschein.app.data.mock.MockAdminRepository;
 import com.santosschein.app.data.mock.MockAuthRepository;
 import com.santosschein.app.data.mock.MockDataStore;
 import com.santosschein.app.data.mock.MockReservationRepository;
 import com.santosschein.app.data.mock.MockUserRepository;
 import com.santosschein.app.data.remote.api.ApiServiceFactory;
+import com.santosschein.app.data.repository.RemoteAdminRepository;
 import com.santosschein.app.data.repository.RemoteAuthRepository;
 import com.santosschein.app.data.repository.RemoteReservationRepository;
 import com.santosschein.app.data.repository.RemoteUserRepository;
+import com.santosschein.app.domain.repository.AdminRepository;
 import com.santosschein.app.domain.repository.AuthRepository;
 import com.santosschein.app.domain.repository.ReservationRepository;
 import com.santosschein.app.domain.repository.UserRepository;
@@ -32,6 +35,7 @@ public final class AppContainer {
     private final AuthRepository authRepository;
     private final ReservationRepository reservationRepository;
     private final UserRepository userRepository;
+    private final AdminRepository adminRepository;
     private final GetInitialAppDestinationUseCase initialAppDestinationUseCase;
 
     public AppContainer(Context context) {
@@ -41,9 +45,14 @@ public final class AppContainer {
 
         if (appConfig.isMockMode()) {
             MockDataStore mockDataStore = new MockDataStore();
+            if (sessionManager.isAdminSession()) {
+                // App reaberto com a sessao mock do administrador: os dados em memoria recomecam.
+                mockDataStore.setCurrentUser(mockDataStore.findUserByEmail(MockDataStore.ADMIN_EMAIL));
+            }
             authRepository = new MockAuthRepository(mockDataStore, sessionManager);
             reservationRepository = new MockReservationRepository(mockDataStore);
             userRepository = new MockUserRepository(mockDataStore);
+            adminRepository = new MockAdminRepository(mockDataStore);
         } else {
             HttpErrorMapper errorMapper = new HttpErrorMapper();
             Retrofit retrofit = RetrofitClientFactory.create(appConfig, sessionManager);
@@ -60,6 +69,11 @@ public final class AppContainer {
             );
             userRepository = new RemoteUserRepository(
                     apiServiceFactory.createUserApi(),
+                    sessionManager,
+                    errorMapper
+            );
+            adminRepository = new RemoteAdminRepository(
+                    apiServiceFactory.createAdminApi(),
                     sessionManager,
                     errorMapper
             );

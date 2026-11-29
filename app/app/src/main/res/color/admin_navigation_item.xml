@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icone e texto da navegacao inferior da area administrativa. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/admin_on_primary_container" android:state_checked="true" />
+    <item android:color="@color/admin_on_surface_variant" />
+</selector>

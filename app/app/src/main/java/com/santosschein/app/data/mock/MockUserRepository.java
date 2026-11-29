@@ -12,8 +12,11 @@ public final class MockUserRepository implements UserRepository {
         this.dataStore = dataStore;
     }
 
+    /**
+     * Perfil da conta do ultimo login no modo mock (a conta de demonstracao, sem login).
+     */
     @Override
     public Result<User> getProfile() {
-        return Result.success(dataStore.getDefaultUser());
+        return Result.success(dataStore.getCurrentUser());
     }
 }

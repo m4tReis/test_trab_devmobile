@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta da area administrativa (Material 3, tema escuro). -->
+<resources>
+    <color name="admin_primary">#B5C4FF</color>
+    <color name="admin_on_primary">#00287E</color>
+    <color name="admin_primary_container">#1E3C9E</color>
+    <color name="admin_on_primary_container">#DCE2FF</color>
+    <color name="admin_secondary">#FFB870</color>
+    <color name="admin_on_secondary">#4A2800</color>
+    <color name="admin_secondary_container">#693C00</color>
+    <color name="admin_on_secondary_container">#FFDDB8</color>
+    <color name="admin_tertiary">#FFB870</color>
+    <color name="admin_background">#101318</color>
+    <color name="admin_on_surface">#E2E3EB</color>
+    <color name="admin_surface_variant">#2C303B</color>
+    <color name="admin_on_surface_variant">#C4C6D3</color>
+    <color name="admin_outline">#8E909D</color>
+    <color name="admin_outline_variant">#353946</color>
+    <color name="admin_card">#1A1D24</color>
+    <color name="admin_card_alt">#232731</color>
+    <color name="admin_error">#FFB4AB</color>
+    <color name="admin_on_error">#690005</color>
+    <color name="admin_error_container">#93000A</color>
+    <color name="admin_on_error_container">#FFDAD6</color>
+
+    <color name="admin_status_open_bg">#23315F</color>
+    <color name="admin_status_open_fg">#C2CFFF</color>
+    <color name="admin_status_logout_bg">#163A27</color>
+    <color name="admin_status_logout_fg">#9DDDB7</color>
+    <color name="admin_status_expired_bg">#46310B</color>
+    <color name="admin_status_expired_fg">#FFCF8A</color>
+
+    <color name="admin_hero_start">#1B3A9C</color>
+    <color name="admin_hero_end">#0A1748</color>
+
+    <color name="admin_avatar_1_bg">#263774</color>
+    <color name="admin_avatar_1_fg">#DCE2FF</color>
+    <color name="admin_avatar_2_bg">#5A3300</color>
+    <color name="admin_avatar_2_fg">#FFDDB8</color>
+    <color name="admin_avatar_3_bg">#154A30</color>
+    <color name="admin_avatar_3_fg">#B9EDCD</color>
+    <color name="admin_avatar_4_bg">#4F2457</color>
+    <color name="admin_avatar_4_fg">#F3DAF5</color>
+    <color name="admin_avatar_5_bg">#10495A</color>
+    <color name="admin_avatar_5_fg">#C4ECF7</color>
+</resources>

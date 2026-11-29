@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta da area administrativa (Material 3, tema claro). Base: azul royal e laranja da marca. -->
+<resources>
+    <color name="admin_primary">#0130A5</color>
+    <color name="admin_on_primary">#FFFFFF</color>
+    <color name="admin_primary_container">#DCE2FF</color>
+    <color name="admin_on_primary_container">#001452</color>
+    <color name="admin_secondary">#8A5100</color>
+    <color name="admin_on_secondary">#FFFFFF</color>
+    <color name="admin_secondary_container">#FFDDB8</color>
+    <color name="admin_on_secondary_container">#2C1600</color>
+    <color name="admin_tertiary">#FD8802</color>
+    <color name="admin_background">#F5F6FB</color>
+    <color name="admin_on_surface">#151820</color>
+    <color name="admin_surface_variant">#E1E4F0</color>
+    <color name="admin_on_surface_variant">#4A4F62</color>
+    <color name="admin_outline">#757A8E</color>
+    <color name="admin_outline_variant">#D6D9E6</color>
+    <color name="admin_card">#FFFFFF</color>
+    <color name="admin_card_alt">#ECEFF8</color>
+    <color name="admin_error">#BA1A1A</color>
+    <color name="admin_on_error">#FFFFFF</color>
+    <color name="admin_error_container">#FFDAD6</color>
+    <color name="admin_on_error_container">#410002</color>
+
+    <!-- Situacao da sessao -->
+    <color name="admin_status_open_bg">#E1E8FF</color>
+    <color name="admin_status_open_fg">#1D3BA0</color>
+    <color name="admin_status_logout_bg">#DAF3E4</color>
+    <color name="admin_status_logout_fg">#146C3B</color>
+    <color name="admin_status_expired_bg">#FFEDD2</color>
+    <color name="admin_status_expired_fg">#8A4F00</color>
+
+    <!-- Cartao de destaque (gradiente) -->
+    <color name="admin_hero_start">#0130A5</color>
+    <color name="admin_hero_end">#0B1C5C</color>
+    <color name="admin_on_hero">#FFFFFF</color>
+    <color name="admin_on_hero_muted">#D2DAFF</color>
+    <color name="admin_hero_track">#33FFFFFF</color>
+    <color name="admin_hero_chip">#26FFFFFF</color>
+    <color name="admin_hero_open">#A9BEFF</color>
+    <color name="admin_hero_logout">#7ADBA2</color>
+    <color name="admin_hero_expired">#FFC266</color>
+
+    <!-- Avatares com iniciais -->
+    <color name="admin_avatar_1_bg">#DCE2FF</color>
+    <color name="admin_avatar_1_fg">#1D3BA0</color>
+    <color name="admin_avatar_2_bg">#FFDDB8</color>
+    <color name="admin_avatar_2_fg">#7A4300</color>
+    <color name="admin_avatar_3_bg">#D4F0E0</color>
+    <color name="admin_avatar_3_fg">#11603A</color>
+    <color name="admin_avatar_4_bg">#F3DAF5</color>
+    <color name="admin_avatar_4_fg">#6C2B76</color>
+    <color name="admin_avatar_5_bg">#D2EEF6</color>
+    <color name="admin_avatar_5_fg">#0B5A70</color>
+</resources>

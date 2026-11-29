@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModelProvider;
 import com.santosschein.app.core.config.AppContainer;
 import com.santosschein.app.domain.usecase.CancelReservationUseCase;
 import com.santosschein.app.domain.usecase.CreateReservationUseCase;
+import com.santosschein.app.domain.usecase.GetAccessLogsUseCase;
+import com.santosschein.app.domain.usecase.GetAccessSummaryUseCase;
+import com.santosschein.app.domain.usecase.GetAdminUsersUseCase;
 import com.santosschein.app.domain.usecase.GetAvailableDaysUseCase;
 import com.santosschein.app.domain.usecase.GetAvailableSlotsUseCase;
 import com.santosschein.app.domain.usecase.GetNextReservationUseCase;
@@ -16,6 +19,9 @@ import com.santosschein.app.domain.usecase.GetUpcomingReservationsUseCase;
 import com.santosschein.app.domain.usecase.LoginUseCase;
 import com.santosschein.app.domain.usecase.LogoutUseCase;
 import com.santosschein.app.domain.usecase.RegisterUserUseCase;
+import com.santosschein.app.presentation.admin.accesslogs.AccessLogsViewModel;
+import com.santosschein.app.presentation.admin.dashboard.AdminDashboardViewModel;
+import com.santosschein.app.presentation.admin.users.AdminUsersViewModel;
 import com.santosschein.app.presentation.auth.login.LoginViewModel;
 import com.santosschein.app.presentation.auth.register.RegisterViewModel;
 import com.santosschein.app.presentation.home.HomeViewModel;
@@ -36,7 +42,10 @@ public final class AppViewModelFactory implements ViewModelProvider.Factory {
     @SuppressWarnings("unchecked")
     public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
         if (modelClass.isAssignableFrom(LoginViewModel.class)) {
-            return (T) new LoginViewModel(new LoginUseCase(appContainer.getAuthRepository()));
+            return (T) new LoginViewModel(
+                    new LoginUseCase(appContainer.getAuthRepository()),
+                    new GetProfileUseCase(appContainer.getUserRepository())
+            );
         }
         if (modelClass.isAssignableFrom(RegisterViewModel.class)) {
             return (T) new RegisterViewModel(new RegisterUserUseCase(appContainer.getAuthRepository()));
@@ -66,6 +75,22 @@ public final class AppViewModelFactory implements ViewModelProvider.Factory {
                     new GetProfileUseCase(appContainer.getUserRepository()),
                     new LogoutUseCase(appContainer.getAuthRepository())
             );
+        }
+        if (modelClass.isAssignableFrom(AdminDashboardViewModel.class)) {
+            return (T) new AdminDashboardViewModel(
+                    new GetAccessSummaryUseCase(appContainer.getAdminRepository()),
+                    new GetAccessLogsUseCase(appContainer.getAdminRepository()),
+                    new GetAdminUsersUseCase(appContainer.getAdminRepository())
+            );
+        }
+        if (modelClass.isAssignableFrom(AccessLogsViewModel.class)) {
+            return (T) new AccessLogsViewModel(
+                    new GetAccessLogsUseCase(appContainer.getAdminRepository()),
+                    new GetAdminUsersUseCase(appContainer.getAdminRepository())
+            );
+        }
+        if (modelClass.isAssignableFrom(AdminUsersViewModel.class)) {
+            return (T) new AdminUsersViewModel(new GetAdminUsersUseCase(appContainer.getAdminRepository()));
         }
         throw new IllegalArgumentException("ViewModel nao suportado: " + modelClass.getName());
     }

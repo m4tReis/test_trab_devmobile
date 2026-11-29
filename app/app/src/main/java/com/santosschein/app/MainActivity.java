@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.santosschein.app.core.config.AppContainer;
 import com.santosschein.app.domain.model.InitialDestination;
+import com.santosschein.app.presentation.admin.AdminActivity;
 import com.santosschein.app.presentation.navigation.AppDestination;
 import com.santosschein.app.presentation.navigation.FragmentAppNavigator;
 
@@ -24,9 +25,19 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
         appContainer = ((SantosScheinApplication) getApplication()).getAppContainer();
+
+        InitialDestination initialDestination = null;
+        if (savedInstanceState == null) {
+            initialDestination = appContainer.getInitialAppDestinationUseCase().execute();
+            if (initialDestination == InitialDestination.ADMIN) {
+                // Sessao de administrador salva: abre direto a area administrativa.
+                openAdminArea();
+                return;
+            }
+        }
+
+        setContentView(R.layout.activity_main);
         navigator = new FragmentAppNavigator(getSupportFragmentManager(), R.id.fragment_container);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnItemSelectedListener(item -> {
@@ -51,7 +62,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
-            InitialDestination initialDestination = appContainer.getInitialAppDestinationUseCase().execute();
             navigateTo(toAppDestination(initialDestination));
         } else {
             String destinationName = savedInstanceState.getString(KEY_CURRENT_DESTINATION);
@@ -75,9 +85,21 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void navigateTo(AppDestination destination) {
+        if (destination == AppDestination.ADMIN) {
+            openAdminArea();
+            return;
+        }
         navigator.navigateTo(destination);
         currentDestination = destination;
         updateBottomNavigation(destination);
+    }
+
+    /**
+     * RF12 no app: a area administrativa tem tela e navegacao proprias (AdminActivity).
+     */
+    private void openAdminArea() {
+        startActivity(AdminActivity.newIntent(this));
+        finish();
     }
 
     public void navigateBack() {
@@ -91,6 +113,9 @@ public class MainActivity extends AppCompatActivity {
     private AppDestination toAppDestination(InitialDestination initialDestination) {
         if (initialDestination == InitialDestination.HOME) {
             return AppDestination.HOME;
+        }
+        if (initialDestination == InitialDestination.ADMIN) {
+            return AppDestination.ADMIN;
         }
         return AppDestination.LOGIN;
     }

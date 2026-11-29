@@ -1,6 +1,8 @@
 package br.com.santosschein.complexo.domain.repository;
 
 import br.com.santosschein.complexo.domain.model.PageResult;
+import br.com.santosschein.complexo.domain.model.SessionSearchCriteria;
+import br.com.santosschein.complexo.domain.model.SessionStatusCounts;
 import br.com.santosschein.complexo.domain.model.UserSession;
 
 import java.time.LocalDateTime;
@@ -31,7 +33,13 @@ public interface UserSessionRepository {
     int closeExpired(LocalDateTime nowUtc);
 
     /**
-     * Historico ordenado pelo login. Periodo [fromUtc, toUtcExclusive); userId opcional.
+     * Historico ordenado pelo login (cronologico ou mais recentes primeiro), com os filtros informados.
      */
-    PageResult<UserSession> search(Long userId, LocalDateTime fromUtc, LocalDateTime toUtcExclusive, int page, int size);
+    PageResult<UserSession> search(SessionSearchCriteria criteria, int page, int size);
+
+    /**
+     * Totais por situacao e usuarios diferentes para o periodo e o usuario do criterio
+     * (o filtro de situacao do criterio e ignorado).
+     */
+    SessionStatusCounts countByStatus(SessionSearchCriteria criteria);
 }

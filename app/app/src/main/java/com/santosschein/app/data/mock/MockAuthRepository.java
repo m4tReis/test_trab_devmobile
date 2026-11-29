@@ -9,6 +9,7 @@ import com.santosschein.app.domain.model.RegisterUserInput;
 import com.santosschein.app.domain.model.User;
 import com.santosschein.app.domain.repository.AuthRepository;
 
+import java.time.Instant;
 import java.util.Locale;
 
 public final class MockAuthRepository implements AuthRepository {
@@ -22,19 +23,22 @@ public final class MockAuthRepository implements AuthRepository {
     }
 
     /**
-     * Aceita a conta fixa de demonstracao e tambem as contas criadas no cadastro simulado.
+     * Aceita as contas fixas de demonstracao (cliente e administrador) e as contas criadas no
+     * cadastro simulado. Cada login entra no historico de acessos, como no servidor.
      */
     @Override
     public Result<AuthSession> login(String email, String password) {
         String normalizedEmail = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
         String expectedPassword = dataStore.getPasswordsByEmail().get(normalizedEmail);
-        User user = findUser(normalizedEmail);
+        User user = dataStore.findUserByEmail(normalizedEmail);
 
         if (expectedPassword == null || user == null || !expectedPassword.equals(password)) {
             return Result.failure(new AppError(ErrorType.UNAUTHORIZED, "E-mail ou senha invalidos.", "401", null));
         }
 
         sessionManager.saveJwtToken(MockDataStore.MOCK_TOKEN);
+        sessionManager.saveUserRole(user.getRole().name());
+        dataStore.startSession(user, MockDataStore.CURRENT_DEVICE, Instant.now());
         return Result.success(new AuthSession(MockDataStore.MOCK_TOKEN, user));
     }
 
@@ -69,16 +73,8 @@ public final class MockAuthRepository implements AuthRepository {
 
     @Override
     public Result<Void> logout() {
+        dataStore.endCurrentSession(Instant.now());
         sessionManager.clearSession();
         return Result.success(null);
-    }
-
-    private User findUser(String normalizedEmail) {
-        for (User user : dataStore.getUsers()) {
-            if (user.getEmail().equalsIgnoreCase(normalizedEmail)) {
-                return user;
-            }
-        }
-        return null;
     }
 }

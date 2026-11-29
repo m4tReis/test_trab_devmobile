@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Area administrativa (RF12): Material 3, com tema claro e escuro.
+        As telas do cliente continuam com o tema Theme.ComplexoSantosESchein.
+    -->
+    <style name="Theme.ComplexoSantosESchein.Admin" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/admin_primary</item>
+        <item name="colorOnPrimary">@color/admin_on_primary</item>
+        <item name="colorPrimaryContainer">@color/admin_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/admin_on_primary_container</item>
+        <item name="colorSecondary">@color/admin_secondary</item>
+        <item name="colorOnSecondary">@color/admin_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/admin_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/admin_on_secondary_container</item>
+        <item name="colorTertiary">@color/admin_tertiary</item>
+        <item name="android:colorBackground">@color/admin_background</item>
+        <item name="colorOnBackground">@color/admin_on_surface</item>
+        <item name="colorSurface">@color/admin_background</item>
+        <item name="colorOnSurface">@color/admin_on_surface</item>
+        <item name="colorSurfaceVariant">@color/admin_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/admin_on_surface_variant</item>
+        <item name="colorOutline">@color/admin_outline</item>
+        <item name="colorError">@color/admin_error</item>
+        <item name="colorOnError">@color/admin_on_error</item>
+        <item name="colorErrorContainer">@color/admin_error_container</item>
+        <item name="colorOnErrorContainer">@color/admin_on_error_container</item>
+        <item name="android:windowBackground">@color/admin_background</item>
+        <item name="android:statusBarColor">@color/admin_background</item>
+        <item name="android:navigationBarColor">@color/admin_card</item>
+        <item name="android:windowLightStatusBar">@bool/admin_light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">@bool/admin_light_system_bars</item>
+        <item name="materialCardViewStyle">@style/Widget.Admin.Card</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Admin.BottomSheetDialog</item>
+    </style>
+
+    <style name="ThemeOverlay.Admin.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Admin.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Admin.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/admin_card</item>
+    </style>
+
+    <!-- Cartoes: cantos de 20dp, contorno suave e sem sombra. -->
+    <style name="Widget.Admin.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/admin_card</item>
+        <item name="strokeColor">@color/admin_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Admin.Large</item>
+    </style>
+
+    <style name="Widget.Admin.Card.Tonal">
+        <item name="cardBackgroundColor">@color/admin_card_alt</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Admin.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Admin.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.Admin.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/admin_card</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemIconTint">@color/admin_navigation_item</item>
+        <item name="itemTextColor">@color/admin_navigation_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Admin.BottomNavigation.ActiveIndicator</item>
+    </style>
+
+    <style name="Widget.Admin.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/admin_primary_container</item>
+    </style>
+
+    <!-- Chips de filtro (periodo, usuario e situacao). -->
+    <style name="Widget.Admin.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">36dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Admin.Pill</item>
+    </style>
+
+    <style name="Widget.Admin.Chip.Dropdown" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">true</item>
+        <item name="chipIconSize">18dp</item>
+        <item name="chipIconTint">@color/admin_primary</item>
+        <item name="closeIcon">@drawable/ic_admin_arrow_drop_down</item>
+        <item name="closeIconVisible">true</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Admin.Pill</item>
+    </style>
+
+    <!-- Etiqueta arredondada (situacao da sessao e perfil). -->
+    <style name="Widget.Admin.Pill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_admin_pill</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Avatar circular com as iniciais do nome. -->
+    <style name="Widget.Admin.Avatar" parent="">
+        <item name="android:background">@drawable/bg_admin_avatar</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="TextAppearance.Admin.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/admin_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.Admin.Number" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+</resources>

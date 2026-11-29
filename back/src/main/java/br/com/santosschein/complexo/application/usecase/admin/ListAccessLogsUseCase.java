@@ -1,11 +1,11 @@
 package br.com.santosschein.complexo.application.usecase.admin;
 
 import br.com.santosschein.complexo.domain.model.PageResult;
+import br.com.santosschein.complexo.domain.model.SessionSearchCriteria;
 import br.com.santosschein.complexo.domain.model.UserSession;
 import br.com.santosschein.complexo.domain.repository.UserSessionRepository;
 import br.com.santosschein.complexo.interfaces.dto.response.AccessLogPageResponse;
 import br.com.santosschein.complexo.interfaces.dto.response.AccessLogResponse;
-import br.com.santosschein.complexo.shared.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,49 +18,62 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
 /**
- * RF12: consulta somente leitura do historico de acessos, com filtro por periodo e usuario e paginacao.
+ * RF12: consulta somente leitura do historico de acessos, com filtro por periodo, usuario e situacao,
+ * ordenacao pelo login e paginacao.
  * Antes da consulta, as sessoes vencidas sao encerradas como EXPIRACAO para a situacao ficar correta.
  */
 @Service
 @RequiredArgsConstructor
 public class ListAccessLogsUseCase {
 
-    public static final ZoneId DISPLAY_ZONE = ZoneId.of("America/Sao_Paulo");
+    public static final ZoneId DISPLAY_ZONE = AccessLogFilters.DISPLAY_ZONE;
 
     static final int DEFAULT_PAGE_SIZE = 20;
     static final int MAX_PAGE_SIZE = 100;
 
-    private static final LocalDateTime OLDEST = LocalDateTime.of(1970, 1, 1, 0, 0);
-    private static final LocalDateTime NEWEST = LocalDateTime.of(9999, 12, 31, 0, 0);
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private final UserSessionRepository userSessionRepository;
     private final Clock clock;
 
+    /**
+     * Consulta sem filtro de situacao, em ordem cronologica (o padrao da API).
+     */
     @Transactional
     public AccessLogPageResponse execute(LocalDate from, LocalDate to, Long userId, Integer page, Integer size) {
-        if (from != null && to != null && from.isAfter(to)) {
-            throw new BusinessException("Periodo invalido: a data inicial e posterior a data final.");
-        }
+        return execute(from, to, userId, null, null, page, size);
+    }
+
+    /**
+     * @param status EM_ABERTO, LOGOUT ou EXPIRADA; nulo = todas.
+     * @param order  "asc" (padrao, cronologica) ou "desc" (mais recentes primeiro, usada pelo app).
+     */
+    @Transactional
+    public AccessLogPageResponse execute(
+            LocalDate from,
+            LocalDate to,
+            Long userId,
+            String status,
+            String order,
+            Integer page,
+            Integer size
+    ) {
+        LocalDateTime nowUtc = LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
+        SessionSearchCriteria criteria = AccessLogFilters.criteria(
+                from,
+                to,
+                userId,
+                AccessLogFilters.parseStatus(status),
+                AccessLogFilters.parseNewestFirst(order),
+                nowUtc
+        );
 
         int pageNumber = page == null || page < 0 ? 0 : page;
         int pageSize = size == null || size < 1 ? DEFAULT_PAGE_SIZE : Math.min(size, MAX_PAGE_SIZE);
 
-        LocalDateTime nowUtc = LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
         userSessionRepository.closeExpired(nowUtc);
-
-        // O periodo e informado em datas locais (America/Sao_Paulo) e convertido para UTC; "ate" e inclusivo.
-        LocalDateTime fromUtc = from == null ? OLDEST : startOfDayUtc(from);
-        LocalDateTime toUtcExclusive = to == null ? NEWEST : startOfDayUtc(to.plusDays(1));
-
-        PageResult<UserSession> result = userSessionRepository.search(
-                userId,
-                fromUtc,
-                toUtcExclusive,
-                pageNumber,
-                pageSize
-        );
+        PageResult<UserSession> result = userSessionRepository.search(criteria, pageNumber, pageSize);
 
         return new AccessLogPageResponse(
                 result.items().stream().map(session -> toResponse(session, nowUtc)).toList(),
@@ -86,10 +99,6 @@ public class ListAccessLogsUseCase {
                 isoUtc(session.closedAt()),
                 session.statusAt(nowUtc).name()
         );
-    }
-
-    private static LocalDateTime startOfDayUtc(LocalDate date) {
-        return date.atStartOfDay(DISPLAY_ZONE).withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
     }
 
     private static String isoUtc(LocalDateTime utc) {

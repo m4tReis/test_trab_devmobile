@@ -385,6 +385,7 @@ public class DataLayerTest {
     private static final class FakeSessionStorage implements SessionStorage {
 
         private String token;
+        private String role;
 
         @Override
         public void saveJwtToken(String token) {
@@ -397,8 +398,19 @@ public class DataLayerTest {
         }
 
         @Override
+        public void saveUserRole(String role) {
+            this.role = role;
+        }
+
+        @Override
+        public String getUserRole() {
+            return role;
+        }
+
+        @Override
         public void clear() {
             token = null;
+            role = null;
         }
 
         @Override

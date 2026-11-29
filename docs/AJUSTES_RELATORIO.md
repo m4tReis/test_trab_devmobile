@@ -53,10 +53,25 @@ As tabelas usam nomes em inglês. Vale incluir esta correspondência no dicioná
 
 ## 8. Área do administrador (Parte 3)
 
-- **Endereço:** a página web é servida pelo próprio backend em `http://localhost:8080/admin`.
-- **Dados:** vêm da rota `GET /api/v1/admin/access-logs`, que aceita os filtros `from`, `to` e `userId` e é paginada.
-- **Permissão:** é verificada no servidor. Sem login a API responde 401; um cliente recebe 403 com a mensagem "Acesso restrito ao administrador."
+- **No relatório:** "Propomos uma página web para acesso via desktop, separada das telas do cliente no aplicativo." A imagem da seção mostra o layout para o navegador.
+- **No código:**
+  - **Onde fica:** a área do administrador agora é parte do aplicativo Android, como o restante do projeto.
+  - **Entrada:** o administrador entra pela mesma tela de login. Com o perfil `ADMIN`, o app abre uma área própria (outra tela e outra navegação), separada das telas do cliente.
+  - **Abas:**
+    - **Painel:** totais do período e acessos recentes.
+    - **Acessos:** o histórico do RF12.
+    - **Usuários:** as contas cadastradas.
+    - **Conta:** dados do administrador e "Sair".
+- **Dados:** vêm das rotas abaixo.
+  - `GET /api/v1/admin/access-logs` aceita `from`, `to`, `userId`, `status` e `order` e é paginada.
+  - `GET /api/v1/admin/access-logs/summary` traz os totais do painel.
+  - `GET /api/v1/admin/users` traz as contas.
+- **Permissão:** continua sendo verificada no servidor. Sem sessão válida a API responde 401 e o app volta ao login. Um cliente recebe 403 com a mensagem "Acesso restrito ao administrador."
+- **Filtros:** o período, o usuário e a situação são aplicados assim que são escolhidos (chips), sem um botão "Filtrar".
 - **Como criar um administrador:** a promoção para `ADMIN` é uma operação controlada no banco, com o comando descrito no `README.md` da raiz.
+- **Página web antiga:** foi removida do back em 29/11/2026. A área do administrador existe só no app, então o texto e a imagem da seção devem descrever o app.
+- **Sugestão de texto para a seção "Área do administrador":** "A área do administrador faz parte do aplicativo Android. O administrador entra com e-mail e senha na mesma tela de login e precisa ter o perfil ADMIN; o backend verifica essa permissão em cada consulta. Com esse perfil, o aplicativo abre uma área própria, separada das telas do cliente, com painel, histórico de acessos, lista de usuários e conta. O histórico apresenta o nome do usuário, o aparelho, a data e a hora do login e do logout e a situação da sessão, e pode ser filtrado por período, usuário e situação. Quando a saída não estiver registrada, o logout mostra um traço. Sem resultados, a mensagem é 'Nenhum acesso encontrado para os filtros informados'. A ação Sair encerra a sessão administrativa pelo mesmo fluxo de log, e a consulta é somente leitura."
+- **Imagem da seção:** trocar o layout do navegador pelos prints da área do administrador no app ([prints/README.md](prints/README.md)).
 
 ## 9. Versões do relatório
 
