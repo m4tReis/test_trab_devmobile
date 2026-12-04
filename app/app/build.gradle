@@ -46,11 +46,14 @@ android {
             dimension "environment"
             applicationIdSuffix ".mock"
             versionNameSuffix "-mock"
+            // Nome diferente no celular: as versoes mock e prod podem ficar instaladas juntas.
+            manifestPlaceholders = [appLabel: "@string/app_name_demo"]
             buildConfigField "String", "ENVIRONMENT", "\"mock\""
             buildConfigField "String", "API_BASE_URL", "\"http://10.0.2.2:8080/\""
         }
         prod {
             dimension "environment"
+            manifestPlaceholders = [appLabel: "@string/app_name"]
             buildConfigField "String", "ENVIRONMENT", "\"remote\""
             buildConfigField "String", "API_BASE_URL", "\"${apiBaseUrl}\""
         }

@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Complexo Santos e Schein</string>
+    <!-- Nome do app no modo mock (sem servidor), para nao confundir com a versao conectada. -->
+    <string name="app_name_demo">Santos e Schein (demo)</string>
 </resources>

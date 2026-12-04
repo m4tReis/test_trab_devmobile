@@ -76,6 +76,14 @@ Administrador:  admin@teste.com   / 123456
 
 Fluxos cobertos no mock: login, cadastro (a conta criada também consegue entrar), home, nova reserva, reservas futuras, reservas passadas, cancelamento, perfil, logout e a área do administrador. No mock, cada login e logout feito no app também entra no histórico de acessos, junto com um histórico de exemplo (a mesma conta em dois aparelhos, sessões expiradas e saídas confirmadas).
 
+### Instalar num celular sem PC nem servidor
+
+1. No Android Studio, com o Build Variant `mockDebug`, use **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. O arquivo fica em `app/build/outputs/apk/mock/debug/app-mock-debug.apk`.
+2. Passe o APK para o celular e abra o arquivo, permitindo "instalar apps desconhecidos" para aquela origem.
+3. O app aparece como **Santos e Schein (demo)**. A versão `prod` usa o nome normal, então as duas podem ficar instaladas juntas.
+
+O app roda inteiro no celular, inclusive em modo avião. Os dados do modo mock ficam só naquele aparelho e recomeçam quando o app é fechado.
+
 ## Modo remoto/prod
 
 Use o Build Variant `prodDebug` ou `prodRelease`. Nesse modo, os repositorios usam Retrofit e OkHttp para chamar o backend configurado.

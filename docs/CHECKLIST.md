@@ -27,7 +27,7 @@ Legenda: ✅ pronto · ⚠️ pronto, mas com pendência · ❌ falta fazer · �
   - 401 sem token, 403 para cliente e 400 para filtro inválido.
 - **Área do administrador no app:** telas renderizadas no modo mock com Robolectric, nos temas claro e escuro. Prints em [prints/](prints/README.md).
 - **Ponta a ponta (29/11):** o app `prodDebug`, rodando no Robolectric, entrou como ADMIN na API do Docker. O painel, o histórico e a lista de usuários mostraram os dados do Oracle.
-- **App:** compilado com o Android SDK (JDK 21 em Docker). Os testes unitários passaram: 88 testes em `mockDebug` e 88 em `prodDebug`, todos passando. Ainda não rodou num emulador ou celular contra o back.
+- **App:** compilado com o Android SDK (JDK 21 em Docker). Os testes unitários passaram: 88 testes em `mockDebug` e 88 em `prodDebug`, todos passando. O APK `mockDebug` foi instalado e usado num celular Android em 03/12/2026. Ainda não rodou num emulador ou celular contra o back.
 
 ## Tabela de progresso
 

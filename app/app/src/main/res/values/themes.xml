@@ -1,5 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.ComplexoSantosESchein" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!--
+        Telas do cliente: sempre no tema claro, porque os layouts usam fundos claros fixos.
+        Com DayNight, o modo escuro do celular deixava o texto digitado branco sobre fundo branco.
+        A area do administrador tem tema proprio, com claro e escuro (themes_admin.xml).
+    -->
+    <style name="Theme.ComplexoSantosESchein" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/santos_royal_blue</item>
         <item name="colorPrimaryVariant">@color/santos_navy_blue</item>
         <item name="colorOnPrimary">@color/white</item>

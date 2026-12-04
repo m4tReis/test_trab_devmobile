@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- O fundo azul aparece so na faixa da barra de status (recuo aplicado pela MainActivity). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/santos_ice_white"
+    android:background="@color/santos_navy_blue"
     android:orientation="vertical">
 
     <FrameLayout
