@@ -136,7 +136,7 @@ A consulta administrativa fica no próprio aplicativo, separada das telas do cli
 - **Conta:** dados do administrador, fuso dos horários e servidor. "Sair da conta" encerra a sessão no servidor pelo mesmo fluxo de log dos clientes.
 - **Somente leitura:** o app não altera nem apaga o histórico.
 
-No modo mock, entre com `admin@teste.com` / `123456`. No modo remoto, promova uma conta para `ADMIN` como descrito no README da raiz.
+Entre com `admin@teste.com` / `123456` nos dois modos. No modo remoto, essa conta é criada pelo seed do Flyway no Docker Compose; para promover outra conta a `ADMIN`, veja o README da raiz.
 
 ## Testes
 

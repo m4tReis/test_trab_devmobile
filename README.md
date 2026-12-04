@@ -76,12 +76,26 @@ A área do administrador fica **no aplicativo Android**, separada das telas do c
 
 A tela usa Material 3 com as cores da marca e funciona nos temas claro e escuro. A permissão é verificada pela API em cada consulta: sem sessão válida volta ao login (401) e uma conta sem perfil ADMIN recebe "Acesso restrito ao administrador." (403).
 
-- **Modo mock** (`mockDebug`): entre com `admin@teste.com` / `123456`.
-- **Modo remoto** (`prodDebug`): use uma conta promovida a administrador, como explicado abaixo.
+A página web que existia em `http://localhost:8080/admin` foi removida em 29/11/2026: a área do administrador agora existe só no app, então não há um link para abrir no navegador.
 
-A página web que existia em `http://localhost:8080/admin` foi removida em 29/11/2026: a área do administrador agora existe só no app.
+### Conta de administrador de demonstração
 
-O cadastro público sempre cria clientes. Para criar um administrador:
+A mesma conta funciona nos dois modos do app e em qualquer aparelho:
+
+| | |
+|---|---|
+| **E-mail** | `admin@teste.com` |
+| **Senha** | `123456` |
+
+- **Modo mock** (`mockDebug`): a conta já vem no app, sem servidor.
+- **Modo remoto** (`prodDebug`): o comando `docker compose run --rm flyway migrate` cria a conta no Oracle local, pelo seed `back/docker/flyway/seed/R__conta_admin_demo.sql`. Se o e-mail já existir, ele volta a ser ADMIN com essa senha.
+- **Celulares físicos:** use o mesmo e-mail e senha depois de apontar o app para o computador do back (`api.base.url`, explicado em "Usar celulares físicos").
+
+O seed existe só para demonstração e só roda pelo Docker Compose (as migrations oficiais em `src/main/resources/db/migration` não mudam). A senha é pública no repositório; não aplique a pasta `seed` num servidor acessível pela internet.
+
+### Criar outro administrador
+
+O cadastro público sempre cria clientes. Para promover outra conta:
 
 1. Cadastre a conta normalmente pelo app (ou por `POST /api/v1/auth/register`).
 2. Promova a conta no banco:

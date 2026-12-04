@@ -28,8 +28,11 @@ services:
       FLYWAY_USER: complexo
       FLYWAY_PASSWORD: complexo
       FLYWAY_CONNECT_RETRIES: 60
+      # Migrations oficiais + seed local (conta admin de demonstracao: docker/flyway/seed).
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql,filesystem:/flyway/seed
     volumes:
       - ./src/main/resources/db/migration:/flyway/sql:ro
+      - ./docker/flyway/seed:/flyway/seed:ro
       - ./docker/flyway/drivers/ojdbc11.jar:/flyway/drivers/ojdbc11.jar:ro
     command: migrate
 

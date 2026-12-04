@@ -59,6 +59,8 @@ Execute as migrations antes de iniciar a aplicação:
 docker compose run --rm flyway migrate
 ```
 
+No Compose, o Flyway também aplica a pasta `docker/flyway/seed`. Ela tem a migration repetível `R__conta_admin_demo.sql`, que cria a conta de demonstração `admin@teste.com` (senha `123456`, perfil ADMIN). Esse seed é só para o ambiente local; as migrations versionadas continuam em `src/main/resources/db/migration`.
+
 A aplicação Spring Boot não executa migrations ao iniciar; ela apenas valida o schema com:
 
 ```properties
